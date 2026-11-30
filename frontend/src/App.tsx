@@ -7,7 +7,7 @@ import { LoginView, AccessAdmin, ChangePassword, NewStaff } from './LoginView'
 import { Account, AuditEntry, IDLE_LIMIT_MS, LOCK_MS, MAX_ATTEMPTS, PortalTab, Session, checkLogin, hashPassword, isUserId, loadAccounts, loadSession, normalizeId, passwordProblem, portalName, portalOf, roleLabel, saveRegistered, saveSession } from './auth'
 import { ApiAudit, ApiUser, SERVER_AUTH, apiAudit, apiChangePassword, apiCreateUser, apiCreateOrder, apiDisable, apiLogin, apiLogout, apiMe, apiOrders, apiRegister, apiStaff, apiUpdateOrder, apiUsers, setUnauthorizedHandler } from './api'
 import { SegmentsView, TestLoopView } from './SegmentViews'
-import { AboutView, EmployeeDashboard, PortalRole, PortalTask, Grievance, PublicServicesView, TourPanel } from './PortalViews'
+import { AboutView, CONTACT, EmployeeDashboard, PortalRole, PortalTask, Grievance, PublicServicesView, TourPanel } from './PortalViews'
 import { SimMapView } from './SimMap'
 import simulationData from './data/simulation_model.json'
 
@@ -325,7 +325,7 @@ function App() {
         <div><h3>JalSetu</h3><p>An evidence-first platform for monitoring and simulating Delhi’s water network. Every reading is tagged with its source and time, so measured and simulated values are easy to tell apart.</p></div>
         <div><h3>Explore</h3><ul><li><button onClick={() => setSection('overview')}>Home</button></li><li><button onClick={() => setSection('map')}>Map & assets</button></li><li><button onClick={() => setSection('sources')}>Data sources</button></li><li><button onClick={() => setSection('research')}>Research bench</button></li><li><button onClick={() => setSection('simulation')}>Simulation lab</button></li></ul></div>
         <div><h3>Citizen services</h3><ul><li><button onClick={() => setSection('help')}>Help & FAQs</button></li>{!PUBLIC_ONLY && <><li><button onClick={() => setSection('help')}>Raise a service request</button></li><li><button onClick={() => setSection('login')}>Staff sign-in</button></li></>}<li><button onClick={() => setSection('about')}>About, privacy & terms</button></li></ul></div>
-        <div><h3>System status</h3><dl className="footer-status"><div><dt>Pipe segments</dt><dd>14 monitored</dd></div><div><dt>Sensor intake</dt><dd>API ready</dd></div><div><dt>Source catalog</dt><dd>{sources.length} references</dd></div></dl></div>
+        <div><h3>System status</h3><dl className="footer-status"><div><dt>Pipe segments</dt><dd>14 monitored</dd></div><div><dt>Sensor intake</dt><dd>API ready</dd></div><div><dt>Source catalog</dt><dd>{sources.length} references</dd></div></dl><p className="footer-contact">Contact: <a href={`mailto:${CONTACT}`}>{CONTACT}</a></p></div>
       </div>
       <div className="footer-base"><div className="gov-wrap footer-base-inner"><span><ShieldCheck size={14}/> JalSetu · Delhi water pipeline monitoring and simulation</span><span>Last updated: 27 Nov 2026</span></div></div>
     </footer>

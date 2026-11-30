@@ -173,7 +173,7 @@ export function PageHeading({ eyebrow, title, intro, badge }: { eyebrow: string;
   return <div className="page-title-row"><div><div className="eyebrow"><span className="eyebrow-dot"/> {eyebrow}</div><h1 className="compact-title">{title}</h1><p className="intro">{intro}</p></div><span className="pill purple-pill large-pill"><Activity size={13}/> {badge}</span></div>
 }
 
-const CONTACT = import.meta.env.VITE_CONTACT_EMAIL ?? '[add contact email before launch]'
+export const CONTACT = import.meta.env.VITE_CONTACT_EMAIL ?? 'poddarpriyanshu308@gmail.com'
 
 export function AboutView() {
   const blocks: { h: string; items: string[] }[] = [
@@ -181,8 +181,8 @@ export function AboutView() {
       'JalSetu is an independent project for monitoring and simulating Delhi’s water network: a map, a hydraulic leak simulation and a benchmark leak-detection model.',
       'The network on the map is simulated on Delhi’s ward boundaries.' ] },
     { h: 'Privacy', items: [
-      'The public site does not ask for or collect personal information and sends nothing you type to any server.',
-      'Your browser stores only your theme choice (light or dark). There are no advertising or analytics cookies.',
+      'Browsing the portal needs no account. If you create one, we store your name, the user ID you choose, a hashed password and, only if you give it, an email address used for password recovery.',
+      'Sign-in uses a secure session cookie. Your browser also stores your theme, text size and language choices. There are no advertising or analytics cookies.',
       'The page loads the Noto Sans font from Google Fonts, so your browser contacts Google to fetch it.' ] },
     { h: 'Terms of use', items: [
       'Use the portal for information and research only. Do not use it for operational, safety or emergency decisions.',
