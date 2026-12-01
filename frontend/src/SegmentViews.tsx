@@ -66,7 +66,7 @@ export function SegmentsView() {
           <li><b>Risk</b> = 100 × (0.45·flow + 0.20·pressure + 0.20·age + 0.15·reports) = <b>{s.risk.score} → {s.risk.level}</b></li>
         </ol>
         <div className="seg-bars">{(['flow', 'pressure', 'age', 'reports'] as const).map(k => <div key={k}><span>{k === 'flow' ? 'Flow imbalance' : k === 'pressure' ? 'Pressure fall' : k === 'age' ? 'Pipe age' : 'Citizen reports'} <small>weight {WEIGHTS[k] * 100}%</small></span><i><u style={{ width: `${s.risk.parts[k] * 100}%` }}/></i><em>{f(s.risk.parts[k])}</em></div>)}</div>
-        <h3>Corrected imbalance over the last readings</h3>
+        <h3>{tr('Corrected imbalance over the last readings')}</h3>
         <Spark data={s.series} threshold={s.qIn * FLOW_FULL}/>
       </section>}
     </div>
@@ -111,7 +111,7 @@ export function TestLoopView() {
       <section className="panel tl-card"><h2><Activity size={16}/> Eqs. (3) to (5) Imbalance and pressure</h2>
         <Field label="Inlet flow" value={qin} onChange={setQin} unit="L/min"/><Field label="Outlet flow" value={qout} onChange={setQout} unit="L/min"/><Field label="Baseline imbalance" value={base} onChange={setBase} unit="L/min"/><Field label="Pressure now" value={pt} onChange={setPt} unit="bar"/><Field label="Baseline pressure" value={pb} onChange={setPb} unit="bar"/>
         <p className="tl-out">ΔQ = <b>{f(dq)}</b> · ΔQ<sub>c</sub> = <b>{f(dqc)} L/min</b> · ΔP = <b>{f(dp)} bar</b> · flow risk <b className={`chip ${chip(r.level)}`}>{r.level}</b></p></section>
-      <section className="panel tl-card"><h2>Threshold from a known leak</h2><p className="seg-muted">Open the valve, collect the leaked water and compare it with ΔQ<sub>c</sub>.</p>
+      <section className="panel tl-card"><h2>{tr('Threshold from a known leak')}</h2><p className="seg-muted">Open the valve, collect the leaked water and compare it with ΔQ<sub>c</sub>.</p>
         <Field label="Water collected" value={liters} onChange={setLiters} unit="litres"/><Field label="Collection time" value={mins} onChange={setMins} unit="min"/><Field label="Alert threshold" value={thr} onChange={setThr} unit="L/min"/>
         <p className="tl-out">Known leak = <b>{f(known)} L/min</b> · measured ΔQ<sub>c</sub> = <b>{f(dqc)}</b> · {dqc >= thr ? 'above' : 'below'} the threshold · agreement <b>{known > 0 ? f((dqc / known) * 100, 0) : '0'}%</b></p></section>
       <section className="panel tl-card"><h2>Eqs. (6) to (8) Evaluation</h2><p className="seg-muted">The counts from the held-out benchmark run are pre-filled (2,454 hours).</p>

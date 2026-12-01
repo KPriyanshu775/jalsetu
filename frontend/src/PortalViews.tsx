@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { tr } from './i18n'
 import { simulatedSegments } from './sim/segments'
 import { SERVER_AUTH, apiImportSegments } from './api'
 import { Activity, AlertTriangle, Check, Search, ShieldCheck, X } from 'lucide-react'
@@ -45,7 +46,7 @@ export function PublicServicesView({ grievances, onSubmit, readOnly = false }: {
     <PageHeading eyebrow="PUBLIC SERVICES" title={readOnly ? "Help & FAQs" : "Help & grievances"} intro={readOnly ? "Find information about the portal, its data and its limits." : "Find service information or raise a water service request."} badge="PUBLIC VIEW"/>
     <Notice>{readOnly ? 'This public site does not accept service requests. For supply problems or leaks, use the official Delhi Jal Board channels at delhijalboard.delhi.gov.in.' : 'Online submission to Delhi Jal Board is not connected yet. Requests are saved on this device only and are not delivered to any department.'}</Notice>
     <div className="public-service-grid" style={readOnly ? { gridTemplateColumns: '1fr' } : undefined}>
-      {!readOnly && <section className="portal-card grievance-card"><div className="portal-card-heading"><div><span className="eyebrow">SERVICE REQUEST</span><h2>Submit a grievance</h2><p>Describe the problem and where it is.</p></div><span className="portal-icon"><Activity size={18}/></span></div>
+      {!readOnly && <section className="portal-card grievance-card"><div className="portal-card-heading"><div><span className="eyebrow">SERVICE REQUEST</span><h2>{tr('Submit a grievance')}</h2><p>Describe the problem and where it is.</p></div><span className="portal-icon"><Activity size={18}/></span></div>
         <form className="grievance-form" onSubmit={submit}>
           <label>Issue category<select value={category} onChange={e => setCategory(e.target.value)}><option>Supply interruption</option><option>Low pressure</option><option>Water quality concern</option><option>Leak or overflow</option><option>Other service issue</option></select></label>
           <label>Area or locality<input value={area} onChange={e => setArea(e.target.value)} placeholder="Locality or colony name" required/></label>
@@ -55,7 +56,7 @@ export function PublicServicesView({ grievances, onSubmit, readOnly = false }: {
         {sent && <div className="grievance-receipt"><Check size={16}/><div><b>Request saved: {sent.id}</b><span>{sent.status}. It has not been sent to a government system.</span></div></div>}
         {grievances.length > 0 && <div className="grievance-history"><b>Your saved requests</b>{grievances.map(item => <div key={item.id}><span>{item.id}</span><small>{item.category} · {item.area}</small><em>{item.status}</em></div>)}</div>}
       </section>}
-      <section className="portal-card faq-card"><div className="portal-card-heading"><div><span className="eyebrow">QUICK ANSWERS</span><h2>Frequently asked questions</h2><p>Search guidance about the platform and its services.</p></div><span className="portal-icon"><Search size={18}/></span></div>
+      <section className="portal-card faq-card"><div className="portal-card-heading"><div><span className="eyebrow">QUICK ANSWERS</span><h2>{tr('Frequently asked questions')}</h2><p>Search guidance about the platform and its services.</p></div><span className="portal-icon"><Search size={18}/></span></div>
         <div className="faq-search"><Search size={15}/><input value={faqQuery} onChange={e => setFaqQuery(e.target.value)} placeholder="Search questions or topics" aria-label="Search FAQs"/>{faqQuery && <button onClick={() => setFaqQuery('')} aria-label="Clear search"><X size={14}/></button>}</div>
         <div className="faq-list">{matchingFaqs.length ? matchingFaqs.map(item => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>) : <div className="faq-no-results">No matching answers. Try a different search.</div>}</div>
       </section>
@@ -84,7 +85,7 @@ export function EmployeeDashboard({ role, employeeId, staff, tasks, onTaskUpdate
     <PageHeading eyebrow={role === 'admin' ? 'ADMINISTRATION' : role === 'supervisor' ? 'TEAM OPERATIONS' : 'STAFF WORKSPACE'} title={role === 'admin' ? 'Administrator dashboard' : role === 'supervisor' ? 'Supervisor dashboard' : 'Employee dashboard'} intro={role === 'field' ? `Your assigned work · ${employeeId}` : 'Review work orders, progress updates and team activity.'} badge={role.toUpperCase()}/>
     {role === 'supervisor' && <SupervisorPipelineLookup/>}
     <div className="ops-stat-grid"><div><small>{role === 'field' ? 'MY TASKS' : 'WORK ORDERS'}</small><b>{visibleTasks.length}</b><span>{role === 'field' ? 'assigned to you' : 'across the team'}</span></div><div><small>COMPLETED</small><b>{completed}</b><span>marked complete</span></div><div><small>FIELD STAFF</small><b>{role === 'field' ? '1' : staff.length}</b><span>{role === 'field' ? 'your profile' : 'accounts that can receive work'}</span></div><div><small>PIPE SEGMENTS</small><b>{simulatedSegments().length}</b><span>monitored in the portal</span></div></div>
-    {canManage && <section className="portal-card assignment-card"><div className="portal-card-heading"><div><span className="eyebrow">TASK CONTROL</span><h2>Assign a work order</h2><p>New work appears on the selected employee's dashboard.</p></div></div><form className="assignment-form" onSubmit={assignTask}><label>Task description<input value={title} onChange={e => setTitle(e.target.value)} placeholder="Example: inspect valve chamber" required/></label><label>Zone or locality<input value={zone} onChange={e => setZone(e.target.value)} placeholder="Example: Rohini Sector 7" required/></label><label>Assign to<select value={assignee || staff[0]?.id || ''} onChange={e => setAssignee(e.target.value)} disabled={staff.length === 0}>{staff.length === 0 ? <option value="">No field staff yet</option> : staff.map(person => <option key={person.id} value={person.id}>{person.name} · {person.id}</option>)}</select></label><button className="button primary" type="submit" disabled={staff.length === 0}>Assign work order</button></form></section>}
+    {canManage && <section className="portal-card assignment-card"><div className="portal-card-heading"><div><span className="eyebrow">TASK CONTROL</span><h2>{tr('Assign a work order')}</h2><p>New work appears on the selected employee's dashboard.</p></div></div><form className="assignment-form" onSubmit={assignTask}><label>Task description<input value={title} onChange={e => setTitle(e.target.value)} placeholder="Example: inspect valve chamber" required/></label><label>Zone or locality<input value={zone} onChange={e => setZone(e.target.value)} placeholder="Example: Rohini Sector 7" required/></label><label>Assign to<select value={assignee || staff[0]?.id || ''} onChange={e => setAssignee(e.target.value)} disabled={staff.length === 0}>{staff.length === 0 ? <option value="">No field staff yet</option> : staff.map(person => <option key={person.id} value={person.id}>{person.name} · {person.id}</option>)}</select></label><button className="button primary" type="submit" disabled={staff.length === 0}>{tr('Assign work order')}</button></form></section>}
     <section className="task-section"><div className="task-section-heading"><div><span className="eyebrow">WORK ORDERS</span><h2>{role === 'field' ? 'My assigned tasks' : 'Team task register'}</h2></div><span className="pill slate">{visibleTasks.length} {visibleTasks.length === 1 ? 'RECORD' : 'RECORDS'}</span></div>
       <div className="task-list">{visibleTasks.length === 0 && <div className="empty-register"><span className="empty-register-mark"><Check size={19}/></span><div><b>{role === 'field' ? 'No work orders assigned to you' : 'No work orders yet'}</b><span>{role === 'field' ? 'New assignments from your supervisor will appear here.' : 'Assign a work order to a field employee to start the register.'}</span></div></div>}{visibleTasks.map(task => <TaskCard key={task.id} task={task} canEdit={role === 'field' ? task.employeeId === employeeId : canManage} onUpdate={patch => onTaskUpdate(task.id, patch)}/>)}</div>
     </section>
@@ -100,7 +101,7 @@ function SupervisorPipelineLookup() {
   const q = query.trim().toLowerCase()
   const hits = q ? rows.filter(r => `${r.id} ${r.name} ${r.material}`.toLowerCase().includes(q)) : [...rows].sort((a, b) => b.risk.score - a.risk.score).slice(0, 5)
   return <section className="portal-card supervisor-pipeline-lookup">
-    <div className="portal-card-heading"><div><span className="eyebrow">PIPELINE MONITORING</span><h2>Find a pipe segment</h2><p>Search by segment ID, locality or material. With no search, the five highest-risk segments are shown.</p></div><span className="pill amber">{rows.length} SEGMENTS</span></div>
+    <div className="portal-card-heading"><div><span className="eyebrow">PIPELINE MONITORING</span><h2>{tr('Find a pipe segment')}</h2><p>Search by segment ID, locality or material. With no search, the five highest-risk segments are shown.</p></div><span className="pill amber">{rows.length} SEGMENTS</span></div>
     <label className="pipeline-search"><Search size={16}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search segment ID, locality or material" aria-label="Search pipe segments"/><span>LOOKUP</span>{query && <button type="button" onClick={() => setQuery('')} aria-label="Clear pipeline search"><X size={14}/></button>}</label>
     {hits.length === 0 ? <div className="pipeline-search-empty"><AlertTriangle size={17}/><div><b>No segment matches “{query}”</b><span>Try a segment ID such as SEG-003 or a locality name.</span></div></div> :
       <div className="pipeline-detail-preview">{hits.map(r => <div key={r.id}><b>{r.id} · {r.risk.level} ({r.risk.score})</b><small>{r.name} · {r.material} · {r.ageYears} y · ΔQc {r.dqC.toFixed(1)} L/min · ΔP {r.dp.toFixed(2)} bar · {r.reports} report{r.reports === 1 ? '' : 's'} · {r.source === 'sensor' ? 'Sensor' : 'Simulated'}</small></div>)}</div>}
@@ -121,7 +122,8 @@ function SegmentImport() {
   const [busy, setBusy] = useState(false)
   async function onFile(file: File | undefined) {
     if (!file) return
-    const format = file.name.toLowerCase().endsWith('.csv') ? 'csv' : 'geojson'
+    const lower = file.name.toLowerCase()
+    const format = lower.endsWith('.csv') ? 'csv' : lower.endsWith('.inp') ? 'inp' : 'geojson'
     if (file.size > 2_000_000) return setMsg({ ok: false, text: 'The file is larger than 2 MB.' })
     setBusy(true); setMsg(null)
     const res = await apiImportSegments(format, await file.text())
@@ -130,8 +132,8 @@ function SegmentImport() {
     const d = res.data
     setMsg({ ok: d.error_count === 0, text: `${d.created} segment${d.created === 1 ? '' : 's'} added, ${d.updated} updated${d.error_count ? `, ${d.error_count} row${d.error_count === 1 ? '' : 's'} skipped (${d.errors.slice(0, 3).map(e => `row ${e.row}: ${e.reason}`).join('; ')})` : ''}.` })
   }
-  return <section className="portal-card"><div className="portal-card-heading"><div><span className="eyebrow">PIPELINE REGISTER</span><h2>Import pipe segments</h2><p>Upload a CSV with the columns id, name, age_years, material, reports, or a GeoJSON file whose feature properties carry the same fields. Existing segments with the same ID are updated.</p></div></div>
-    <label className="gov-btn" style={{ display: 'inline-block', cursor: 'pointer' }}>{busy ? 'Importing…' : 'Choose a CSV or GeoJSON file'}<input type="file" accept=".csv,.geojson,.json,application/json,text/csv" hidden disabled={busy} onChange={e => { void onFile(e.target.files?.[0]); e.target.value = '' }}/></label>
+  return <section className="portal-card"><div className="portal-card-heading"><div><span className="eyebrow">PIPELINE REGISTER</span><h2>{tr('Import pipe segments')}</h2><p>Upload a CSV with the columns id, name, age_years, material, reports, a GeoJSON file whose feature properties carry the same fields, or an EPANET .inp network (its pipes are read; age is not in that format, so it starts at 0). Existing segments with the same ID are updated.</p></div></div>
+    <label className="gov-btn" style={{ display: 'inline-block', cursor: 'pointer' }}>{busy ? 'Importing…' : 'Choose a CSV, GeoJSON or EPANET file'}<input type="file" accept=".csv,.geojson,.json,.inp,application/json,text/csv,text/plain" hidden disabled={busy} onChange={e => { void onFile(e.target.files?.[0]); e.target.value = '' }}/></label>
     {msg && <p className={msg.ok ? 'login-notice' : 'login-error'} role="status">{msg.text}</p>}
   </section>
 }
@@ -139,7 +141,7 @@ function SegmentImport() {
 function AdminPipelineSummary() {
   const rows = simulatedSegments()
   const hi = rows.filter(r => r.risk.level === 'High' || r.risk.level === 'Critical')
-  return <section className="portal-card pipeline-admin-card"><div className="portal-card-heading"><div><span className="eyebrow">PIPELINE REGISTER</span><h2>Infrastructure records</h2><p>Pipe segments with age, material and current risk level.</p></div><span className="pill amber">{rows.length} SEGMENTS</span></div><div className="table-scroll"><table className="seg-table"><thead><tr><th>Segment</th><th>Material</th><th>Age</th><th>Risk</th><th>Source</th></tr></thead><tbody>{(hi.length ? hi : rows.slice(0, 5)).map(r => <tr key={r.id}><td><b>{r.id}</b><small>{r.name}</small></td><td>{r.material}</td><td>{r.ageYears} y</td><td>{r.risk.level} ({r.risk.score})</td><td>{r.source === 'sensor' ? 'Sensor' : 'Simulated'}</td></tr>)}</tbody></table></div></section>
+  return <section className="portal-card pipeline-admin-card"><div className="portal-card-heading"><div><span className="eyebrow">PIPELINE REGISTER</span><h2>{tr('Infrastructure records')}</h2><p>Pipe segments with age, material and current risk level.</p></div><span className="pill amber">{rows.length} SEGMENTS</span></div><div className="table-scroll"><table className="seg-table"><thead><tr><th>Segment</th><th>Material</th><th>Age</th><th>Risk</th><th>Source</th></tr></thead><tbody>{(hi.length ? hi : rows.slice(0, 5)).map(r => <tr key={r.id}><td><b>{r.id}</b><small>{r.name}</small></td><td>{r.material}</td><td>{r.ageYears} y</td><td>{r.risk.level} ({r.risk.score})</td><td>{r.source === 'sensor' ? 'Sensor' : 'Simulated'}</td></tr>)}</tbody></table></div></section>
 }
 
 export function TourPanel() {

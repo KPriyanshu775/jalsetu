@@ -106,11 +106,38 @@ def upsert_segment(body: SegmentIn, _: User = Depends(require_admin), db: Sessio
 
 
 class ImportIn(BaseModel):
-    format: Literal["csv", "geojson"]
+    format: Literal["csv", "geojson", "inp"]
     content: str = Field(max_length=2_000_000)
 
 
+def _rows_from_inp(text: str) -> list[dict]:
+    """Read pipes from an EPANET .inp file. [PIPES] gives id, end nodes, length and diameter; a [TAGS] LINK entry, if any,
+    is used as the material. Pipe age is not part of the format, so it stays 0 until an admin edits or re-imports it."""
+    section, pipes, tags = "", [], {}
+    for line in text.splitlines():
+        line = line.split(";", 1)[0].strip()
+        if not line:
+            continue
+        if line.startswith("["):
+            section = line.strip("[]").upper(); continue
+        parts = line.split()
+        if section == "PIPES" and len(parts) >= 5:
+            pipes.append(parts)
+        elif section == "TAGS" and len(parts) >= 3 and parts[0].upper() == "LINK":
+            tags[parts[1]] = parts[2]
+    rows = []
+    for p in pipes:
+        try:
+            length, dia = float(p[3]), float(p[4])
+        except ValueError:
+            rows.append({"id": p[0], "age_years": "x"}); continue
+        rows.append({"id": p[0], "name": f"{p[1]} to {p[2]} · {length:g} m · DN {dia:g}", "age_years": 0, "material": tags.get(p[0], ""), "reports": 0})
+    return rows
+
+
 def _rows_from(body: ImportIn) -> list[dict]:
+    if body.format == "inp":
+        return _rows_from_inp(body.content)
     if body.format == "csv":
         return [dict(r) for r in csv.DictReader(io.StringIO(body.content))]
     try:

@@ -82,3 +82,23 @@ def test_segment_import_csv_and_geojson():
         assert a.post("/api/sensors/segments/import", json={"format": "geojson", "content": "not json"}).status_code == 422
         assert TestClient(app).post("/api/sensors/segments/import", json={"format": "csv", "content": csv_text}).status_code == 401
         assert any(s["id"] == "IMP-1" and s["name"].endswith("(renamed)") for s in a.get("/api/sensors/segments").json())
+
+
+def test_segment_import_epanet_inp():
+    inp = """[JUNCTIONS]
+J1 10
+[PIPES]
+;ID Node1 Node2 Length Diameter Roughness MinorLoss Status
+INP-1 J1 J2 350.5 300 130 0 Open
+INP-2 J2 J3 120 200 130 0 Open
+[TAGS]
+LINK INP-1 CI
+[END]
+"""
+    with TestClient(app) as _:
+        a = admin()
+        r = a.post("/api/sensors/segments/import", json={"format": "inp", "content": inp})
+        assert r.status_code == 200, r.text
+        assert r.json()["created"] == 2 and r.json()["error_count"] == 0
+        seg = [s for s in a.get("/api/sensors/segments").json() if s["id"] == "INP-1"][0]
+        assert seg["material"] == "CI" and "350.5 m" in seg["name"]
